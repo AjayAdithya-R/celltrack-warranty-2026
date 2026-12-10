@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Megamp / Warranty Control Room</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--ink:#20231f;--paper:#f1efe8;--white:#fbfaf6;--muted:#85877f;--line:#dcdad1;--orange:#f15a36;--orange-pale:#fbe6de;--lime:#d9e65c;--green:#426d55;--green-pale:#e7eee5;--blue:#526c83;--blue-pale:#e7edf1;--red:#b34c43;--red-pale:#f6e7e3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px}
+.shell{max-width:1600px;margin:auto;min-height:100vh;padding:0 34px}
+.topline{height:6px;background:var(--orange);margin:0 -34px}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:20px 'Archivo Black';transform:rotate(-3deg)}.brand b{font:16px 'Archivo Black';letter-spacing:.3px}.brand small{display:block;font:9px 'DM Mono';letter-spacing:1.4px;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:25px;margin-left:40px;margin-right:auto;padding-left:50px}.navlink{appearance:none;border:0;background:transparent;padding:0;color:#85877f;font:700 11px 'DM Sans';cursor:pointer;position:relative}.navlink:hover{color:var(--orange)}.navlink.on{color:var(--ink)}.navlink.on:after{content:"";height:3px;background:var(--orange);position:absolute;left:0;right:0;bottom:-29px}
+.headright{display:flex;align-items:center;gap:10px}.date{font:10px 'DM Mono';padding:9px 11px;border:1px solid var(--line);color:#77796f}.user{display:flex;gap:8px;align-items:center;font-size:10px;font-weight:700}.avatar{background:var(--lime);width:27px;height:27px;display:grid;place-items:center;font:10px 'DM Mono'}
+main{padding:29px 0 35px}.intro{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:end;margin-bottom:24px}.kicker{font:10px 'DM Mono';letter-spacing:1.7px;color:var(--orange);text-transform:uppercase}.intro h1{font:clamp(34px,4vw,56px)/.98 'Archivo Black';letter-spacing:-1.8px;margin:10px 0 10px;max-width:730px}.intro h1 em{font-style:normal;color:var(--orange)}.intro p{margin:0;color:#77796f;font-size:12px}.intro-note{background:var(--lime);padding:17px 18px;position:relative}.intro-note:before{content:"FIELD NOTE / 01";font:9px 'DM Mono';letter-spacing:1.3px}.intro-note strong{display:block;font:24px 'Archivo Black';margin:9px 0 2px}.intro-note span{font-size:10px;color:#555a3a}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}.metric{background:var(--white);border:1px solid var(--line);padding:15px 17px;min-height:112px;position:relative}.metric:before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--ink)}.metric.total:before{background:var(--orange)}.metric.new:before{background:var(--blue)}.metric.inspect:before{background:#d28a32}.metric.done:before{background:var(--green)}.metric-top{display:flex;justify-content:space-between;align-items:center;font:9px 'DM Mono';letter-spacing:1px;color:#77796f}.metric-icon{font-size:15px;color:var(--orange)}.metric strong{font:33px 'Archivo Black';display:block;margin:8px 0 0;letter-spacing:-1px}.metric small{font-size:9px;color:#99998f}
+.sectionbar{display:flex;justify-content:space-between;align-items:end;margin:24px 0 10px}.sectionbar h2{font:19px 'Archivo Black';margin:0;letter-spacing:-.4px}.sectionbar p{margin:4px 0 0;font-size:10px;color:#898a82}.sectionbar .micro{font:9px 'DM Mono';color:#8a8b82;letter-spacing:1px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}.pipe{background:var(--white);border:1px solid var(--line);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.pipe-label{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:700}.pipe-mark{width:8px;height:8px;background:var(--blue)}.pipe:nth-child(2) .pipe-mark{background:#d28a32}.pipe:nth-child(3) .pipe-mark{background:var(--green)}.pipe:nth-child(4) .pipe-mark{background:var(--red)}.pipe b{font:15px 'DM Mono'}
+.register{background:var(--white);border:1px solid var(--line)}.register-head{padding:17px 18px 13px;display:flex;justify-content:space-between;align-items:center}.register-head h3{font:16px 'Archivo Black';margin:0}.register-head p{font-size:10px;color:#898a82;margin:4px 0 0}.recordtag{background:var(--ink);color:var(--lime);padding:7px 9px;font:9px 'DM Mono';letter-spacing:1px}
+.controls{display:flex;gap:8px;padding:0 18px 14px}.search{position:relative;flex:1}.search span{position:absolute;left:11px;top:9px;color:#8a8b82}.search input{width:100%;height:34px;padding:0 10px 0 31px;background:#f6f5ef;border:1px solid var(--line);font:11px 'DM Sans';outline:none}.controls select{height:34px;background:#f6f5ef;border:1px solid var(--line);padding:0 10px;color:#64665e;font:10px 'DM Sans';outline:none}.search input:focus,.controls select:focus{border-color:var(--orange)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:740px}thead{background:#eeece4}th{padding:11px 12px;color:#85877f;font:9px 'DM Mono';letter-spacing:.8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #eae8df;color:#66685f;font-size:10px}tbody tr:hover{background:#f6f4ec}tbody tr:last-child td{border-bottom:0}.claimid{font:11px 'DM Mono';font-weight:500;color:var(--ink)}.serial{font:9px 'DM Mono';color:#8a8b82}.model{font-weight:700;color:#3c4038}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;font-size:9px;font-weight:700}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.s-new{background:var(--blue-pale);color:var(--blue)}.s-inspection{background:#f9edda;color:#a86c21}.s-approved{background:var(--green-pale);color:var(--green)}.s-rejected{background:var(--red-pale);color:var(--red)}
+button{cursor:pointer;font-family:'DM Sans'}.action{background:var(--ink);color:var(--white);border:0;padding:7px 9px;font-size:9px;font-weight:700}.action:hover{background:var(--orange)}.action:disabled{background:#e8e6de;color:#a3a197;cursor:default}.decision{display:flex;gap:5px}.approve,.reject{border:0;padding:7px 8px;font-size:9px;font-weight:700}.approve{background:var(--green-pale);color:var(--green)}.reject{background:var(--red-pale);color:var(--red)}.empty{text-align:center;padding:25px;color:#99998f}
+.tablefoot{display:flex;justify-content:space-between;padding:11px 18px;color:#96968c;font:9px 'DM Mono';letter-spacing:.4px;background:#f6f5ef;border-top:1px solid var(--line)}footer{display:flex;justify-content:space-between;padding:20px 0 5px;color:#9b9b91;font:9px 'DM Mono';letter-spacing:.7px}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:12px 16px;border-left:4px solid var(--lime);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;font-size:11px}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.shell{padding:0 18px}.topline{margin:0 -18px}.nav{padding-left:20px;gap:14px}.intro{grid-template-columns:1fr 220px}.intro h1{font-size:40px}}
+@media(max-width:620px){.nav{display:none}.headright .date{display:none}.intro{grid-template-columns:1fr}.intro-note{max-width:none}.metrics{grid-template-columns:repeat(2,1fr)}.metric{min-height:100px;padding:12px}.metric strong{font-size:28px}.pipeline{grid-template-columns:repeat(2,1fr)}.sectionbar{align-items:start;gap:8px;flex-direction:column}.controls{flex-wrap:wrap}.search{min-width:100%}.controls select{flex:1}footer{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topline"></div>
+<header>
+ <div class="brand"><div class="mark">M</div><div><b>MEGAMP</b><small>WARRANTY CONTROL ROOM</small></div></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button type="button" class="navlink on" data-view="overview">Overview</button>
+  <button type="button" class="navlink" data-view="register">Claim register</button>
+  <button type="button" class="navlink" data-view="inspection">Inspection desk</button>
+ </nav>
+ <div class="headright"><div class="date" id="today">10 DEC 2026</div><div class="user"><div class="avatar">WO</div>Warranty office</div></div>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="kicker">AFTER-SALES / BATTERY SUPPORT / 2026</div><h1>Warranty, <em>without</em><br>the guesswork.</h1><p>A practical view of incoming battery claims, technical checks and final outcomes.</p></div>
+  <div class="intro-note"><div><strong id="active">10</strong><span>CLAIMS CURRENTLY IN PROGRESS</span></div></div>
+ </section>
+ <section class="metrics">
+  <div class="metric total"><div class="metric-top">ALL CLAIMS <span class="metric-icon">▤</span></div><strong id="total">15</strong><small>Every record in the register</small></div>
+  <div class="metric new"><div class="metric-top">NEW <span class="metric-icon">＋</span></div><strong id="newCount">—</strong><small>Waiting for first review</small></div>
+  <div class="metric inspect"><div class="metric-top">INSPECTION <span class="metric-icon">⌕</span></div><strong id="inspectionCount">—</strong><small>Technical check underway</small></div>
+  <div class="metric done"><div class="metric-top">DECIDED <span class="metric-icon">✓</span></div><strong id="closedCount">—</strong><small>Approved or rejected</small></div>
+ </section>
+ <div class="sectionbar"><div><h2>At a glance</h2><p>Claim volume by workflow stage</p></div><span class="micro">LIVE STATUS DISTRIBUTION</span></div>
+ <section class="pipeline">
+  <div class="pipe"><div class="pipe-label"><i class="pipe-mark"></i>New</div><b id="stageNew">0</b></div>
+  <div class="pipe"><div class="pipe-label"><i class="pipe-mark"></i>Inspection</div><b id="stageInspection">0</b></div>
+  <div class="pipe"><div class="pipe-label"><i class="pipe-mark"></i>Approved</div><b id="stageApproved">0</b></div>
+  <div class="pipe"><div class="pipe-label"><i class="pipe-mark"></i>Rejected</div><b id="stageRejected">0</b></div>
+ </section>
+ <div class="sectionbar"><div><h2>Claim register</h2><p>Find a record and take the next permitted action.</p></div><span class="micro">SAMPLE REGISTER / 15 CASES</span></div>
+ <section class="register">
+  <div class="register-head"><div><h3>Warranty cases</h3><p>Search by claim number or battery serial number.</p></div><span class="recordtag">MEGAMP / WC</span></div>
+  <div class="controls"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search claim ID or serial number…"></div><select id="filter"><option value="All">All statuses</option><option>New</option><option>Inspection</option><option>Approved</option><option>Rejected</option></select></div>
+  <div class="tablewrap"><table><thead><tr><th>CLAIM NO.</th><th>BATTERY SERIAL</th><th>MODEL</th><th>CITY</th><th>DATE RAISED</th><th>STATUS</th><th>NEXT STEP</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="tablefoot"><span id="shown">SHOWING 15 RECORDS</span><span>DEMO DATA · NO CUSTOMER RECORDS</span></div>
+ </section>
+ <footer><span>MEGAMP / WARRANTY OPERATIONS</span><span>CONTROL ROOM UI · FRONT-END DEMO</span></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const seed=[
+{claimNo:"MW-4101",serial:"MG12-260901-031",model:"MG-12V-90Ah",city:"Mysuru",date:"2026-11-30",status:"New"},
+{claimNo:"MW-4102",serial:"MG24-260815-114",model:"MG-24V-120Ah",city:"Bengaluru",date:"2026-11-29",status:"Inspection"},
+{claimNo:"MW-4103",serial:"MG12-260723-052",model:"MG-12V-90Ah",city:"Hassan",date:"2026-11-28",status:"Approved"},
+{claimNo:"MW-4104",serial:"MG48-260912-208",model:"MG-48V-180Ah",city:"Mandya",date:"2026-11-27",status:"New"},
+{claimNo:"MW-4105",serial:"MG24-260604-097",model:"MG-24V-120Ah",city:"Udupi",date:"2026-11-26",status:"Rejected"},
+{claimNo:"MW-4106",serial:"MG12-260811-066",model:"MG-12V-90Ah",city:"Tumakuru",date:"2026-11-25",status:"Inspection"},
+{claimNo:"MW-4107",serial:"MG48-260502-173",model:"MG-48V-180Ah",city:"Shivamogga",date:"2026-11-24",status:"New"},
+{claimNo:"MW-4108",serial:"MG24-260930-125",model:"MG-24V-120Ah",city:"Mangaluru",date:"2026-11-23",status:"Approved"},
+{claimNo:"MW-4109",serial:"MG12-260418-044",model:"MG-12V-90Ah",city:"Chikkamagaluru",date:"2026-11-22",status:"Inspection"},
+{claimNo:"MW-4110",serial:"MG48-260717-191",model:"MG-48V-180Ah",city:"Belagavi",date:"2026-11-21",status:"New"},
+{claimNo:"MW-4111",serial:"MG24-260906-132",model:"MG-24V-120Ah",city:"Hubballi",date:"2026-11-20",status:"Approved"},
+{claimNo:"MW-4112",serial:"MG12-260329-028",model:"MG-12V-90Ah",city:"Kodagu",date:"2026-11-19",status:"Rejected"},
+{claimNo:"MW-4113",serial:"MG48-260826-185",model:"MG-48V-180Ah",city:"Davanagere",date:"2026-11-18",status:"Inspection"},
+{claimNo:"MW-4114",serial:"MG24-260711-103",model:"MG-24V-120Ah",city:"Kolar",date:"2026-11-17",status:"New"},
+{claimNo:"MW-4115",serial:"MG12-260922-079",model:"MG-12V-90Ah",city:"Chitradurga",date:"2026-11-16",status:"New"}
+];
+let claims;
+try{const saved=localStorage.getItem("megamp-controlroom-claims");claims=saved?JSON.parse(saved):seed.map(x=>({...x}));if(!Array.isArray(claims)||claims.length!==15)throw 0}catch(e){claims=seed.map(x=>({...x}))}
+const el=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("megamp-controlroom-claims",JSON.stringify(claims))}catch(e){}}
+function dateText(d){const [y,m,day]=d.split("-");return `${day}/${m}/${y.slice(2)}`}
+function render(){
+ const c={New:0,Inspection:0,Approved:0,Rejected:0};claims.forEach(x=>c[x.status]++);
+ el("total").textContent=claims.length;el("newCount").textContent=c.New;el("inspectionCount").textContent=c.Inspection;el("closedCount").textContent=c.Approved+c.Rejected;el("active").textContent=c.New+c.Inspection;
+ el("stageNew").textContent=c.New;el("stageInspection").textContent=c.Inspection;el("stageApproved").textContent=c.Approved;el("stageRejected").textContent=c.Rejected;
+ const q=el("search").value.toLowerCase().trim(),f=el("filter").value;
+ const rows=claims.filter(x=>(f==="All"||x.status===f)&&(!q||x.claimNo.toLowerCase().includes(q)||x.serial.toLowerCase().includes(q)));
+ el("rows").innerHTML=rows.map(x=>{
+  const action=x.status==="New"?`<button class="action" onclick="advance('${x.claimNo}')">Start inspection →</button>`:x.status==="Inspection"?`<div class="decision"><button class="approve" onclick="decide('${x.claimNo}','Approved')">Approve</button><button class="reject" onclick="decide('${x.claimNo}','Rejected')">Reject</button></div>`:`<button class="action" disabled>Completed ✓</button>`;
+  return `<tr><td class="claimid">${x.claimNo}</td><td class="serial">${x.serial}</td><td class="model">${x.model}</td><td>${x.city}</td><td>${dateText(x.date)}</td><td><span class="status s-${x.status.toLowerCase()}">${x.status}</span></td><td>${action}</td></tr>`;
+ }).join("")||`<tr><td colspan="7" class="empty">No matching claims found.</td></tr>`;
+ el("shown").textContent=`SHOWING ${rows.length} OF ${claims.length} RECORDS`;
+}
+function notify(s){const t=el("toast");t.textContent=s;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function advance(id){const x=claims.find(v=>v.claimNo===id);if(!x||x.status!=="New")return;x.status="Inspection";save();render();notify(id+" moved to Inspection")}
+function decide(id,status){const x=claims.find(v=>v.claimNo===id);if(!x||x.status!=="Inspection"||!["Approved","Rejected"].includes(status))return;x.status=status;save();render();notify(id+" marked "+status)}
+el("search").addEventListener("input",render);el("filter").addEventListener("change",render);
+
+// Header navigation: Overview returns to the top, Claim register jumps to the
+// complete table, and Inspection desk opens the register filtered to inspections.
+document.querySelectorAll(".navlink").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".navlink").forEach(item=>item.classList.toggle("on",item===button));
+  const view=button.dataset.view;
+  if(view==="overview"){
+   el("search").value="";
+   el("filter").value="All";
+   render();
+   window.scrollTo({top:0,behavior:"smooth"});
+  }else if(view==="register"){
+   el("search").value="";
+   el("filter").value="All";
+   render();
+   document.querySelector(".register").scrollIntoView({behavior:"smooth",block:"start"});
+  }else if(view==="inspection"){
+   el("search").value="";
+   el("filter").value="Inspection";
+   render();
+   document.querySelector(".register").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+ });
+});
+el("today").textContent=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(new Date()).toUpperCase();
+render();
+</script>
+</body></html>

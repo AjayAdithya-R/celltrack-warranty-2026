@@ -1,0 +1,40 @@
+MEGAMP WARRANTY CLAIMS — PROJECT NOTES
+
+
+How to run
+----------
+Open index.html in Chrome, Edge or Firefox. No installation, server or
+database setup is required for this front-end demonstration.
+
+What is included
+----------------
+- 15 fictional battery warranty claims stored in the JavaScript file.
+- Summary figures for total, New, Inspection and completed claims.
+- A status snapshot for New, Inspection, Approved and Rejected.
+- Search using the claim ID or battery serial number.
+- Filter the register using the status dropdown.
+- Move a New claim to Inspection.
+- Approve or reject a claim that is currently in Inspection.
+- Refreshing the page keeps status updates in the same browser through
+  localStorage.
+
+Possible improvements
+---------------------
+1. Add a proper login page and role-based access for warranty officers,
+   inspectors, approvers and administrators.
+2. Connect the page to an API and central database so several employees can
+   work with the same claim information.
+3. Allow staff to attach bills, warranty cards, photographs and inspection
+   documents to a claim.
+4. Add date range, battery model and city filters, plus CSV export.
+5. Send email or in-app notifications when a claim reaches Inspection or a
+   final decision is recorded.
+6. Add a history view showing the previous status, new status, employee and
+   time of every update.
+7. Add automated tests, input validation, backups and deployment monitoring.
+
+
+Data disclaimer
+---------------
+All claim IDs, battery serial numbers, dates and locations are fictional
+examples created for demonstration.
